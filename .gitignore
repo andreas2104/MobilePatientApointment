@@ -1,0 +1,25 @@
+# Dependencies
+node_modules/
+back/node_modules/
+front/node_modules/
+
+# Environment files
+.env*
+env/*.env
+
+# IDEs and Editors
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Build artifacts
+dist/
+build/

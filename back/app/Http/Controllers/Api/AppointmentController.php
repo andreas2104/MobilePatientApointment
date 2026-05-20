@@ -32,6 +32,15 @@ class AppointmentController extends Controller
             "status"           => ["required", new Enum(AppointmentStatus::class)],
         ]);
 
+        // Check if an appointment already exists for the same date/time
+        $exists = Appointment::where('appointment_date', $validated['appointment_date'])->exists();
+        if ($exists) {
+            return response()->json([
+                'message' => 'The selected appointment date is already taken.',
+                'errors' => ['appointment_date' => ['Already taken.']]
+            ], 422);
+        }
+
         $appointment = Appointment::create($validated);
         return new AppointmentResource($appointment->load('patient'));
     }
